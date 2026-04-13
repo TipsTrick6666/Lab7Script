@@ -1,0 +1,234 @@
+
+<h2 class="sr-only">Script thuyết minh video Lab 7 JDBC</h2>
+<style>
+  .wrap { max-width: 820px; padding: 1.5rem 0; }
+  .section { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); margin-bottom: 1.25rem; overflow: hidden; }
+  .sec-header { display: flex; align-items: center; gap: 10px; padding: 0.85rem 1.25rem; background: var(--color-background-secondary); border-bottom: 0.5px solid var(--color-border-tertiary); cursor: pointer; user-select: none; }
+  .sec-header:hover { background: var(--color-background-tertiary); }
+  .badge { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+  .badge-intro { background: #E1F5EE; color: #0F6E56; }
+  .badge-file { background: #E6F1FB; color: #185FA5; }
+  .badge-demo { background: #FAEEDA; color: #854F0B; }
+  .badge-close { background: #EAF3DE; color: #3B6D11; }
+  .sec-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); flex: 1; }
+  .sec-time { font-size: 12px; color: var(--color-text-secondary); }
+  .chevron { font-size: 12px; color: var(--color-text-secondary); transition: transform 0.2s; }
+  .sec-body { padding: 0 1.25rem; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.2s; }
+  .sec-body.open { max-height: 1200px; padding: 1rem 1.25rem; }
+  .line { display: flex; gap: 12px; margin-bottom: 0.9rem; align-items: flex-start; }
+  .tag { font-size: 11px; font-weight: 500; padding: 2px 7px; border-radius: 4px; margin-top: 2px; white-space: nowrap; min-width: 60px; text-align: center; }
+  .tag-speak { background: #EEEDFE; color: #3C3489; }
+  .tag-action { background: #FAECE7; color: #993C1D; }
+  .tag-code { background: #F1EFE8; color: #5F5E5A; }
+  .tag-tip { background: #FAEEDA; color: #854F0B; }
+  .line-text { font-size: 14px; color: var(--color-text-primary); line-height: 1.65; }
+  .line-text code { font-family: var(--font-mono); font-size: 12px; background: var(--color-background-secondary); padding: 1px 5px; border-radius: 4px; color: var(--color-text-primary); }
+  .divider { height: 0.5px; background: var(--color-border-tertiary); margin: 0.75rem 0; }
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 1.5rem; }
+  .toc-item { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 8px 12px; display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .toc-item:hover { background: var(--color-background-tertiary); }
+  .toc-num { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); min-width: 18px; }
+  .toc-label { font-size: 13px; color: var(--color-text-primary); }
+  .toc-time { font-size: 11px; color: var(--color-text-secondary); margin-left: auto; }
+  h3 { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 0.6rem; }
+</style>
+
+<div class="wrap">
+  <p style="font-size:13px; color:var(--color-text-secondary); margin:0 0 1rem;">Nhấn vào từng phần để mở rộng lời thoại. Màu tím = lời nói, cam = hành động màn hình, xám = giải thích code.</p>
+
+  <div class="toc">
+    <div class="toc-item" onclick="toggle(0)"><span class="toc-num">01</span><span class="toc-label">Giới thiệu & mở đầu</span><span class="toc-time">~1 phút</span></div>
+    <div class="toc-item" onclick="toggle(1)"><span class="toc-num">02</span><span class="toc-label">DBConnect.java</span><span class="toc-time">~2 phút</span></div>
+    <div class="toc-item" onclick="toggle(2)"><span class="toc-num">03</span><span class="toc-label">Employee.java</span><span class="toc-time">~1 phút</span></div>
+    <div class="toc-item" onclick="toggle(3)"><span class="toc-num">04</span><span class="toc-label">ExceptionLogging.java</span><span class="toc-time">~1.5 phút</span></div>
+    <div class="toc-item" onclick="toggle(4)"><span class="toc-num">05</span><span class="toc-label">EmployeeRepository.java</span><span class="toc-time">~4 phút</span></div>
+    <div class="toc-item" onclick="toggle(5)"><span class="toc-num">06</span><span class="toc-label">Main.java</span><span class="toc-time">~2 phút</span></div>
+    <div class="toc-item" onclick="toggle(6)"><span class="toc-num">07</span><span class="toc-label">Lab7.sql</span><span class="toc-time">~1.5 phút</span></div>
+    <div class="toc-item" onclick="toggle(7)"><span class="toc-num">08</span><span class="toc-label">Demo chạy chương trình</span><span class="toc-time">~3 phút</span></div>
+  </div>
+
+  <div id="s0" class="section">
+    <div class="sec-header" onclick="toggle(0)">
+      <span class="badge badge-intro">Mở đầu</span>
+      <span class="sec-title">Giới thiệu Lab 7 — JDBC nâng cao</span>
+      <span class="sec-time">~1 phút</span>
+      <span class="chevron" id="c0">▼</span>
+    </div>
+    <div class="sec-body" id="b0">
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Xin chào thầy, em xin trình bày bài Lab 7 môn Lập trình Java 2 với chủ đề JDBC nâng cao.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Mục tiêu bài lab này là kết nối Java với cơ sở dữ liệu MySQL, thực hiện đầy đủ các thao tác CRUD — thêm, sửa, xóa, tìm kiếm — và xử lý ngoại lệ đúng cách.</span></div>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Mở cây thư mục dự án trong IDE, chỉ vào 5 package: <code>connect</code>, <code>entity</code>, <code>repository</code>, <code>util</code>, <code>main</code>.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Dự án được tổ chức theo mô hình phân lớp rõ ràng. Em sẽ trình bày từng file theo thứ tự từ tầng kết nối đến tầng giao diện.</span></div>
+    </div>
+  </div>
+
+  <div id="s1" class="section">
+    <div class="sec-header" onclick="toggle(1)">
+      <span class="badge badge-file">File</span>
+      <span class="sec-title">DBConnect.java — Lớp kết nối database</span>
+      <span class="sec-time">~2 phút</span>
+      <span class="chevron" id="c1">▼</span>
+    </div>
+    <div class="sec-body" id="b1">
+      <h3>Mở đầu file</h3>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Mở file <code>DBConnect.java</code>, cuộn lên đầu file, highlight 3 hằng số URL, USERNAME, PASSWORD.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Đây là lớp chịu trách nhiệm duy nhất là tạo kết nối đến MySQL. Em khai báo 3 hằng số <code>private static final</code>: URL trỏ tới database <code>lab06_jdbc</code> trên cổng 3306, username và password.</span></div>
+      <div class="divider"></div>
+      <h3>Phương thức getConnection</h3>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Highlight khối <code>Class.forName(...)</code> và <code>DriverManager.getConnection(...)</code>.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text"><code>Class.forName</code> nạp driver MySQL vào JVM. Sau đó <code>DriverManager.getConnection</code> tạo và trả về đối tượng <code>Connection</code>. Nếu thành công, toàn bộ chương trình dùng Connection này để gửi câu SQL.</span></div>
+      <div class="divider"></div>
+      <h3>Xử lý lỗi</h3>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Highlight phương thức <code>logConnectionFailure</code>, chỉ vào các case 1045, 1049.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Em tách xử lý lỗi ra một phương thức riêng <code>logConnectionFailure</code> để giữ <code>getConnection</code> gọn. Mã lỗi 1045 là sai user hoặc password, 1049 là database không tồn tại. Nếu mất kết nối mạng, MySQL trả về code 0 kèm thông báo "Communications link failure".</span></div>
+    </div>
+  </div>
+
+  <div id="s2" class="section">
+    <div class="sec-header" onclick="toggle(2)">
+      <span class="badge badge-file">File</span>
+      <span class="sec-title">Employee.java — Lớp thực thể (Entity)</span>
+      <span class="sec-time">~1 phút</span>
+      <span class="chevron" id="c2">▼</span>
+    </div>
+    <div class="sec-body" id="b2">
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Mở <code>Employee.java</code>, highlight 3 annotation Lombok ở đầu class.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Đây là lớp ánh xạ — mỗi dòng trong bảng <code>employee</code> của MySQL sẽ tương ứng với một đối tượng <code>Employee</code> trong Java. Lớp có 3 thuộc tính: <code>id</code>, <code>name</code>, <code>salary</code>.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Em dùng thư viện Lombok với 3 annotation: <code>@Data</code> tự sinh getter, setter, toString và equals. <code>@NoArgsConstructor</code> tạo constructor không tham số. <code>@AllArgsConstructor</code> tạo constructor đầy đủ 3 tham số. Nhờ vậy code rất ngắn gọn mà vẫn đầy đủ chức năng.</span></div>
+    </div>
+  </div>
+
+  <div id="s3" class="section">
+    <div class="sec-header" onclick="toggle(3)">
+      <span class="badge badge-file">File</span>
+      <span class="sec-title">ExceptionLogging.java — Ghi nhật ký ngoại lệ Java</span>
+      <span class="sec-time">~1.5 phút</span>
+      <span class="chevron" id="c3">▼</span>
+    </div>
+    <div class="sec-body" id="b3">
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Mở <code>ExceptionLogging.java</code>, highlight dòng <code>e.getClass().getSimpleName()</code>.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Lớp này đóng vai trò logger tập trung cho các ngoại lệ Java, tách biệt hoàn toàn với lỗi SQL. Phương thức <code>batLoiHeThong</code> nhận bất kỳ <code>Exception</code> nào, lấy tên lớp thực tế của ngoại lệ rồi phân loại bằng switch-case.</span></div>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Cuộn qua các case: NullPointerException, NumberFormatException, IndexOutOfBoundsException.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Mỗi loại ngoại lệ có thông báo tiếng Việt rõ ràng giúp debug dễ hơn. Ví dụ <code>NumberFormatException</code> xảy ra khi người dùng nhập chữ vào ô lương. Cuối cùng luôn in stack trace để biết chính xác dòng code bị lỗi.</span></div>
+    </div>
+  </div>
+
+  <div id="s4" class="section">
+    <div class="sec-header" onclick="toggle(4)">
+      <span class="badge badge-file">File</span>
+      <span class="sec-title">EmployeeRepository.java — Tầng truy cập dữ liệu</span>
+      <span class="sec-time">~4 phút</span>
+      <span class="chevron" id="c4">▼</span>
+    </div>
+    <div class="sec-body" id="b4">
+      <h3>findAll — lấy danh sách</h3>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Mở <code>EmployeeRepository.java</code>, tìm method <code>findAll</code>, highlight câu SQL và khối try-with-resources.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Phương thức <code>findAll</code> lấy toàn bộ nhân viên. Em dùng try-with-resources đặt <code>Connection</code>, <code>PreparedStatement</code> và <code>ResultSet</code> cùng một dấu ngoặc để Java tự đóng tài nguyên dù có lỗi hay không — đây là kỹ thuật quan trọng tránh memory leak.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Vòng lặp <code>rs.next()</code> duyệt từng dòng kết quả, ánh xạ vào đối tượng <code>Employee</code> rồi thêm vào List. Nếu kết nối null hoặc có lỗi, trả về <code>Collections.emptyList()</code> thay vì null để tránh NullPointerException ở tầng trên.</span></div>
+      <div class="divider"></div>
+      <h3>addEmployee — thêm nhân viên</h3>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Cuộn đến method <code>addEmployee</code>, highlight câu SQL INSERT và 3 dòng <code>ps.setInt</code>, <code>ps.setString</code>, <code>ps.setDouble</code>.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Phương thức dùng <code>PreparedStatement</code> với dấu <code>?</code> làm placeholder. Đây là bắt buộc theo yêu cầu kỹ thuật của bài và giúp chống SQL Injection. Em set từng tham số theo đúng thứ tự: id, name, salary. Database có AUTO_INCREMENT nên id truyền vào là 0 và MySQL tự tăng.</span></div>
+      <div class="divider"></div>
+      <h3>updateEmployee — cập nhật</h3>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Highlight <code>int rows = ps.executeUpdate()</code> và điều kiện <code>if (rows == 0)</code>.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text"><code>executeUpdate</code> trả về số dòng bị ảnh hưởng. Nếu bằng 0 tức là không có id nào khớp — nhân viên không tồn tại. Em in thông báo lỗi cụ thể và trả về false thay vì âm thầm báo thành công.</span></div>
+      <div class="divider"></div>
+      <h3>deleteEmployee — xóa</h3>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Tương tự update, em kiểm tra <code>rows == 0</code> để phát hiện trường hợp xóa một id không tồn tại và phản hồi rõ ràng cho người dùng.</span></div>
+      <div class="divider"></div>
+      <h3>findById — CallableStatement</h3>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Cuộn đến <code>findById</code>, highlight <code>"{call sp_getEmployeeByID(?)}"</code> và <code>CallableStatement</code>.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Đây là điểm khác biệt so với các phương thức còn lại. Bài yêu cầu dùng <code>CallableStatement</code> để gọi stored procedure <code>sp_getEmployeeByID</code> đã được tạo sẵn trong MySQL. Cú pháp <code>{call tên_procedure(?)}</code> là chuẩn JDBC cho Callable.</span></div>
+      <div class="divider"></div>
+      <h3>tatcaloicuthe — xử lý lỗi SQL</h3>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Cuộn xuống phương thức <code>tatcaloicuthe</code>, chỉ vào switch-case với các mã 1146, 1062, 1305.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Em tổ chức xử lý lỗi SQL thành 5 nhóm: lỗi cú pháp và đối tượng, lỗi ràng buộc dữ liệu, lỗi kiểu dữ liệu, lỗi kết nối, và các lỗi khác. Ví dụ mã 1062 là trùng khóa chính khi thêm id đã tồn tại, mã 1305 là stored procedure chưa được tạo trong database.</span></div>
+    </div>
+  </div>
+
+  <div id="s5" class="section">
+    <div class="sec-header" onclick="toggle(5)">
+      <span class="badge badge-file">File</span>
+      <span class="sec-title">Main.java — Giao diện console</span>
+      <span class="sec-time">~2 phút</span>
+      <span class="chevron" id="c5">▼</span>
+    </div>
+    <div class="sec-body" id="b5">
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Mở <code>Main.java</code>, highlight vòng lặp <code>while(true)</code> và khối <code>switch(chon)</code>.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Main là tầng giao diện, không chứa bất kỳ câu SQL nào — đúng theo yêu cầu kỹ thuật. Toàn bộ logic đều gọi qua <code>EmployeeRepository</code>. Vòng lặp while giữ menu hiện liên tục cho đến khi người dùng chọn 0 để thoát.</span></div>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Highlight case 2 — thêm nhân viên — chỉ vào <code>new Employee(0, name, salary)</code>.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Khi thêm nhân viên mới, em truyền id bằng 0 vì MySQL AUTO_INCREMENT sẽ tự gán id. Người dùng chỉ cần nhập tên và lương.</span></div>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Highlight case 3 — cập nhật — chỉ vào logic kiểm tra chuỗi rỗng.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Khi cập nhật, em hiển thị giá trị hiện tại và cho phép người dùng bỏ trống để giữ nguyên. Chỉ cập nhật trường nào có nội dung mới nhập vào — giúp trải nghiệm sử dụng tốt hơn.</span></div>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Highlight <code>try (Scanner sc = new Scanner(System.in))</code> ở đầu main.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Scanner cũng được đặt trong try-with-resources để tự đóng khi chương trình kết thúc hoặc gặp lỗi. Đây là cách đóng tài nguyên đúng cách theo yêu cầu bài.</span></div>
+    </div>
+  </div>
+
+  <div id="s6" class="section">
+    <div class="sec-header" onclick="toggle(6)">
+      <span class="badge badge-file">SQL</span>
+      <span class="sec-title">Lab7.sql — Khởi tạo database</span>
+      <span class="sec-time">~1.5 phút</span>
+      <span class="chevron" id="c6">▼</span>
+    </div>
+    <div class="sec-body" id="b6">
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Mở file <code>Lab7.sql</code> trong IDE hoặc MySQL Workbench, highlight lệnh CREATE TABLE.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">File SQL gồm 3 phần. Phần một tạo bảng <code>employee</code> với id AUTO_INCREMENT làm khóa chính, name kiểu VARCHAR 100 ký tự, và salary kiểu DOUBLE.</span></div>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Highlight khối INSERT INTO với 5 bản ghi mẫu.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Phần hai chèn 5 nhân viên mẫu để test. Lưu ý em không đưa id vào câu INSERT mà chỉ truyền name và salary, để MySQL tự sinh id từ 1 đến 5.</span></div>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Highlight khối DELIMITER // và stored procedure <code>sp_getEmployeeByID</code>.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Phần ba tạo stored procedure <code>sp_getEmployeeByID</code> nhận tham số <code>p_employee_id</code> và trả về dòng tương ứng. Lệnh <code>DELIMITER //</code> là bắt buộc khi tạo procedure trong MySQL để tránh nhầm lẫn dấu chấm phẩy kết thúc câu lệnh.</span></div>
+    </div>
+  </div>
+
+  <div id="s7" class="section">
+    <div class="sec-header" onclick="toggle(7)">
+      <span class="badge badge-demo">Demo</span>
+      <span class="sec-title">Chạy chương trình — demo trực tiếp</span>
+      <span class="sec-time">~3 phút</span>
+      <span class="chevron" id="c7">▼</span>
+    </div>
+    <div class="sec-body" id="b7">
+      <h3>Khởi động</h3>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Chạy <code>Main.java</code>, để console hiện menu đầy đủ.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Bây giờ em sẽ demo chương trình. Menu hiện 6 chức năng theo đúng yêu cầu bài 3 và bài 4.</span></div>
+      <div class="divider"></div>
+      <h3>Chức năng 1 — hiển thị danh sách</h3>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Nhập <code>1</code>, Enter. Danh sách 5 nhân viên hiện ra.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Chọn 1, chương trình gọi <code>findAll</code> — lấy toàn bộ nhân viên từ database và hiển thị id, tên, lương theo định dạng printf.</span></div>
+      <div class="divider"></div>
+      <h3>Chức năng 2 — thêm</h3>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Nhập <code>2</code>, nhập tên nhân viên mới, nhập lương, Enter.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Chọn 2, nhập tên và lương. Chương trình gọi <code>addEmployee</code>, dùng PreparedStatement INSERT. Thông báo thêm thành công xuất hiện.</span></div>
+      <div class="divider"></div>
+      <h3>Chức năng 5 — tìm theo ID</h3>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Nhập <code>5</code>, nhập id hợp lệ, Enter. Sau đó nhập lại với id không tồn tại.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Chọn 5 — đây là chức năng bài 4, dùng CallableStatement gọi stored procedure. Khi tìm id hợp lệ hiển thị thông tin nhân viên. Khi id không tồn tại hiển thị thông báo tìm kiếm thất bại — đúng yêu cầu bài 4.</span></div>
+      <div class="divider"></div>
+      <h3>Chức năng 3 — cập nhật</h3>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Nhập <code>3</code>, nhập id, để trống tên, nhập lương mới, Enter.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Khi cập nhật, em bỏ trống tên để giữ nguyên và chỉ đổi lương. Chương trình chỉ cập nhật đúng trường được nhập mới.</span></div>
+      <div class="divider"></div>
+      <h3>Chức năng 4 — xóa</h3>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Nhập <code>4</code>, nhập id vừa thêm, Enter.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Xóa nhân viên vừa thêm. Chương trình xác nhận xóa thành công và kiểm tra lại bằng chức năng 1.</span></div>
+      <div class="divider"></div>
+      <h3>Kết thúc</h3>
+      <div class="line"><span class="tag tag-action">Làm</span><span class="line-text">Nhập <code>0</code>, Enter.</span></div>
+      <div class="line"><span class="tag tag-speak">Nói</span><span class="line-text">Dạ thưa thầy, em đã trình bày xong Lab 7. Chương trình đáp ứng đầy đủ yêu cầu từ bài 1 đến bài 4: tạo database, kết nối JDBC, CRUD với PreparedStatement, tìm kiếm với CallableStatement, xử lý ngoại lệ và đóng tài nguyên đúng cách. Em xin cảm ơn thầy đã xem.</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggle(i) {
+  var b = document.getElementById('b'+i);
+  var c = document.getElementById('c'+i);
+  var isOpen = b.classList.contains('open');
+  b.classList.toggle('open', !isOpen);
+  c.style.transform = isOpen ? '' : 'rotate(180deg)';
+}
+toggle(0);
+</script>
